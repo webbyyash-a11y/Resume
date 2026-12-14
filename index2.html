@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional portfolio of Yash Bhardwaj">
+<title>Yash Bhardwaj | Professional Portfolio</title>
+
+<style>
+:root{
+--bg:#080d18;
+--panel:#111c30;
+--blue:#397bff;
+--cyan:#31e6e8;
+--white:#f4f7ff;
+--muted:#a0aec4;
+--border:rgba(255,255,255,.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--white);
+font-family:Arial,sans-serif;
+line-height:1.7;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+background:
+radial-gradient(circle at 15% 10%,#173d75 0,transparent 35%),
+radial-gradient(circle at 85% 75%,#07575c 0,transparent 30%);
+}
+
+.container{
+width:min(1100px,90%);
+margin:auto;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:10;
+background:rgba(8,13,24,.92);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+
+.nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 0;
+}
+
+.logo{
+font-size:22px;
+font-weight:900;
+color:var(--cyan);
+}
+
+nav a{
+color:var(--muted);
+text-decoration:none;
+margin-left:20px;
+font-size:13px;
+}
+
+nav a:hover{
+color:var(--cyan);
+}
+
+.hero{
+min-height:560px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:90px 0;
+}
+
+.tag{
+color:var(--cyan);
+font-size:12px;
+letter-spacing:3px;
+font-weight:bold;
+}
+
+h1{
+font-size:clamp(43px,8vw,76px);
+line-height:1.12;
+margin:20px 0;
+letter-spacing:-3px;
+}
+
+.gradient{
+background:linear-gradient(90deg,var(--blue),var(--cyan));
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero h3{
+margin-bottom:12px;
+}
+
+.hero p{
+max-width:650px;
+color:var(--muted);
+font-size:17px;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+margin-top:30px;
+}
+
+.btn{
+padding:13px 22px;
+border-radius:9px;
+text-decoration:none;
+font-weight:bold;
+border:1px solid var(--blue);
+background:var(--blue);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn.outline{
+background:transparent;
+border-color:var(--cyan);
+color:var(--cyan);
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 25px #397bff55;
+}
+
+section{
+padding:60px 0;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:30px;
+}
+
+.section-title span{
+color:var(--cyan);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:rgba(17,28,48,.85);
+border:1px solid var(--border);
+border-radius:16px;
+padding:26px;
+backdrop-filter:blur(12px);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--cyan);
+box-shadow:0 15px 35px #0005;
+}
+
+.card h3{
+color:var(--cyan);
+margin-bottom:8px;
+}
+
+.card p{
+color:var(--muted);
+font-size:14px;
+}
+
+.timeline{
+border-left:2px solid var(--blue);
+padding-left:25px;
+}
+
+.timeline .card{
+margin-bottom:20px;
+}
+
+/* SKILLS */
+
+.skill-category{
+margin-bottom:22px;
+padding:30px;
+}
+
+.category-heading{
+display:flex;
+align-items:center;
+gap:16px;
+margin-bottom:23px;
+}
+
+.category-icon{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:linear-gradient(135deg,#173d75,#087b83);
+font-size:24px;
+}
+
+.category-heading h3{
+color:var(--cyan);
+font-size:19px;
+margin-bottom:3px;
+}
+
+.category-heading p{
+color:var(--muted);
+font-size:12px;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.skill{
+background:#142746;
+color:#b9f8fa;
+padding:9px 16px;
+border:1px solid #315b80;
+border-radius:8px;
+font-size:13px;
+transition:.25s;
+}
+
+.skill:hover{
+background:#2457a0;
+border-color:var(--cyan);
+color:white;
+transform:translateY(-3px);
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+background:linear-gradient(120deg,#112c55,#0c454c);
+border-radius:20px;
+padding:45px 20px;
+}
+
+.contact p{
+color:#c3d5ed;
+margin:10px 0;
+}
+
+.contact a{
+color:var(--cyan);
+text-decoration:none;
+}
+
+.contact-buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:28px;
+}
+
+.contact-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:13px 25px;
+border-radius:10px;
+text-decoration:none;
+color:white!important;
+font-size:14px;
+font-weight:bold;
+transition:.3s;
+border:1px solid transparent;
+}
+
+.contact-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 22px #0005;
+}
+
+.call{
+background:#246bdf;
+}
+
+.whatsapp{
+background:#128c53;
+}
+
+.gmail{
+background:#d44638;
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+padding:30px;
+font-size:12px;
+}
+
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+nav .links{
+display:none;
+}
+h1{
+letter-spacing:-2px;
+}
+.hero{
+min-height:470px;
+}
+}
+
+@media(max-width:600px){
+.skill-category{
+padding:20px;
+}
+.category-heading h3{
+font-size:16px;
+}
+.contact-btn{
+width:100%;
+}
+}
+
+@media print{
+nav,.actions,.contact-buttons,footer{
+display:none!important;
+}
+body{
+background:white;
+color:#172033;
+}
+body::before{
+display:none;
+}
+.card{
+background:white;
+border:1px solid #ddd;
+break-inside:avoid;
+}
+.card p{
+color:#444;
+}
+section{
+padding:20px 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="container nav">
+<div class="logo"></div>
+
+<div class="links">
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#training">Training</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="container hero">
+
+<div class="tag">
+WELCOME TO MY PROFESSIONAL PORTFOLIO
+</div>
+
+<h1>
+YASH<br>
+<span class="gradient">BHARDWAJ</span>
+</h1>
+
+<h3>Web Design | BFSI Fresher | Mathematics Student</h3>
+
+<p>
+Motivated and dedicated fresher with an interest in
+Banking, Financial Services, Computer Applications
+and Digital Technology. Always ready to learn,
+improve and contribute professionally.
+</p>
+
+<div class="actions">
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+
+</header>
+
+<main class="container">
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">
+01. <span>About Me</span>
+</h2>
+
+<div class="card">
+
+<h3>Professional Profile</h3>
+
+<p>
+I am pursuing B.Sc. Mathematics from IGNOU and undergoing
+BFSI training at GTT Foundation. I have foundational
+knowledge of computer applications, office productivity
+tools and financial services concepts. I am interested
+in developing my professional career through practical
+experience, continuous learning and responsibility.
+</p>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<h2 class="section-title">
+02. <span>Education</span>
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>B.Sc. Mathematics</h3>
+<p>IGNOU | Pursuing | July 2026</p>
+</div>
+
+<div class="card">
+<h3>Class XII - PCM</h3>
+<p>Uttar Pradesh Board</p>
+</div>
+
+<div class="card">
+<h3>Class X</h3>
+<p>CBSE Board</p>
+</div>
+
+<div class="card">
+<h3>Diploma in Computer Applications</h3>
+<p>Sahyog Institute of Education</p>
+</div>
+
+</div>
+</section>
+
+<!-- TRAINING -->
+
+<section id="training">
+
+<h2 class="section-title">
+03. <span>Training & Knowledge</span>
+</h2>
+
+<div class="timeline">
+
+<div class="card">
+<h3>BFSI Training</h3>
+<p>GTT Foundation | Ongoing</p>
+<p>
+Banking Fundamentals, Financial Markets,
+Investments, Insurance, AML and KYC.
+</p>
+</div>
+
+<div class="card">
+<h3>Computer Applications</h3>
+<p>Sahyog Institute of Education</p>
+<p>
+Computer fundamentals and productivity
+application knowledge.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="section-title">
+04. <span>Professional Skills</span>
+</h2>
+
+<!-- TECHNICAL -->
+
+<div class="card skill-category">
+
+<div class="category-heading">
+<span class="category-icon">💻</span>
+
+<div>
+<h3>Technical & Computer Skills</h3>
+<p>Software, computer applications and digital tools</p>
+</div>
+</div>
+
+<div class="skills">
+<span class="skill">DCA</span>
+<span class="skill">Tally</span>
+<span class="skill">CorelDRAW</span>
+<span class="skill">MS PowerPoint</span>
+<span class="skill">Basic Web Design</span>
+<span class="skill">HTML & CSS Basics</span>
+<span class="skill">Computer Fundamentals</span>
+</div>
+
+</div>
+
+<!-- BANKING -->
+
+<div class="card skill-category">
+
+<div class="category-heading">
+<span class="category-icon">🏦</span>
+
+<div>
+<h3>Banking & BFSI Domain Knowledge</h3>
+<p>Financial services, banking and compliance concepts</p>
+</div>
+</div>
+
+<div class="skills">
+<span class="skill">Banking Fundamentals</span>
+<span class="skill">BFSI Fundamentals</span>
+<span class="skill">AML Concepts</span>
+<span class="skill">KYC Procedures</span>
+<span class="skill">Financial Services</span>
+<span class="skill">Insurance Fundamentals</span>
+<span class="skill">Financial Markets</span>
+<span class="skill">Investment Basics</span>
+<span class="skill">Life Insurance</span>
+<span class="skill">General Insurance</span>
+<span class="skill">Financial Literacy</span>
+</div>
+
+</div>
+
+<!-- SOFT SKILLS -->
+
+<div class="card skill-category">
+
+<div class="category-heading">
+<span class="category-icon">🤝</span>
+
+<div>
+<h3>Soft & Professional Skills</h3>
+<p>Personal qualities and workplace competencies</p>
+</div>
+</div>
+
+<div class="skills">
+<span class="skill">Communication Skills</span>
+<span class="skill">Teamwork</span>
+<span class="skill">Quick Learning</span>
+<span class="skill">Adaptability</span>
+<span class="skill">Problem Solving</span>
+<span class="skill">Time Management</span>
+<span class="skill">Positive Attitude</span>
+<span class="skill">Active Listening</span>
+<span class="skill">Responsibility</span>
+<span class="skill">Self-Motivation</span>
+<span class="skill">Willingness to Learn</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<h2>Let's Connect</h2>
+
+<p>Loni, Ghaziabad, Uttar Pradesh</p>
+
+<p>
+Phone:
+<a href="tel:+917428921765">
++91 74289 21765
+</a>
+</p>
+
+<p>
+Email:
+<a href="mailto:yashbhardwaj0890@gmail.com">
+yashbhardwaj0890@gmail.com
+</a>
+</p>
+
+<p>Professional References: Available upon request.</p>
+
+<!-- CONTACT BUTTONS -->
+
+<div class="contact-buttons">
+
+<a href="tel:7428921765"
+class="contact-btn call">
+📞 Call Me
+</a>
+
+<a href="https://wa.me/7428921765"
+target="_blank"
+rel="noopener noreferrer"
+class="contact-btn whatsapp">
+💬 WhatsApp
+</a>
+
+<a href="mailto:yashbhardwaj0890@gmail.com"
+class="contact-btn gmail">
+✉️ Gmail
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 Yash Bhardwaj | Professional Portfolio
+</footer>
+
+</body>
+</html>
